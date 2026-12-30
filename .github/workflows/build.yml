@@ -13,9 +13,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
-      - run: gradle -p Pena assembleDebug
+      - run: gradle -p "$(dirname "$(find . -name settings.gradle.kts | head -n 1)")" assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Pena-apk
-          path: Pena/app/build/outputs/apk/debug/*.apk
+          name: APK
+          path: "**/build/outputs/apk/debug/*.apk"
           if-no-files-found: error
